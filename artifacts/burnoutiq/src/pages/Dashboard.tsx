@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useLocation } from "wouter";
+import { exportBurnoutReport } from "@/utils/exportReport";
 import {
   Chart as ChartJS,
   CategoryScale,
@@ -164,7 +165,17 @@ export default function Dashboard() {
   const [uploadState, setUploadState] = useState<"idle" | "dragging" | "processing" | "done">("idle");
   const [progress, setProgress] = useState(0);
   const [activeTab, setActiveTab] = useState<"overview" | "upload">("overview");
+  const [exporting, setExporting] = useState(false);
   const dragRef = useRef<HTMLDivElement>(null);
+
+  const handleExport = async () => {
+    setExporting(true);
+    try {
+      await exportBurnoutReport();
+    } finally {
+      setExporting(false);
+    }
+  };
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -232,6 +243,34 @@ export default function Dashboard() {
             <div className="w-1.5 h-1.5 rounded-full bg-[#10B981] animate-pulse" />
             Live Intelligence
           </div>
+          {/* Export PDF button */}
+          <button
+            data-testid="button-export-pdf"
+            onClick={handleExport}
+            disabled={exporting}
+            className="hidden sm:flex items-center gap-2 text-xs font-bold px-3.5 py-1.5 rounded-full transition-all duration-200 hover:scale-105 disabled:opacity-60 disabled:cursor-not-allowed"
+            style={{
+              background: "linear-gradient(135deg, #D4AF37 0%, #ebd074 100%)",
+              color: "#0a0a0a",
+              boxShadow: "0 0 18px rgba(212,175,55,0.25)",
+            }}>
+            {exporting ? (
+              <>
+                <svg className="animate-spin" width="12" height="12" fill="none" viewBox="0 0 12 12">
+                  <circle cx="6" cy="6" r="4.5" stroke="rgba(0,0,0,0.3)" strokeWidth="1.5"/>
+                  <path d="M6 1.5a4.5 4.5 0 0 1 4.5 4.5" stroke="#0a0a0a" strokeWidth="1.5" strokeLinecap="round"/>
+                </svg>
+                Exporting…
+              </>
+            ) : (
+              <>
+                <svg width="12" height="12" fill="none" viewBox="0 0 12 12">
+                  <path d="M6 1v7M3 6l3 3 3-3M2 10h8" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"/>
+                </svg>
+                Export PDF
+              </>
+            )}
+          </button>
           <button
             data-testid="button-logout"
             onClick={() => setLocation("/")}
