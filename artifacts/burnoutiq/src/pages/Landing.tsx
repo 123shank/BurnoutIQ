@@ -5,246 +5,215 @@ import gsap from "gsap";
 
 export default function Landing() {
   const mountRef = useRef<HTMLDivElement>(null);
-  const overlayRef = useRef<HTMLDivElement>(null);
+  const uiRef = useRef<HTMLDivElement>(null);
   const [, setLocation] = useLocation();
 
   useEffect(() => {
     if (!mountRef.current) return;
+    const W = window.innerWidth, H = window.innerHeight;
 
-    // ── Scene ────────────────────────────────────────────────────────────
-    const W = window.innerWidth;
-    const H = window.innerHeight;
     const scene = new THREE.Scene();
-    scene.fog = new THREE.FogExp2(0x020204, 0.018);
-
-    const camera = new THREE.PerspectiveCamera(65, W / H, 0.1, 300);
-    camera.position.set(0, 0, 28);
+    const camera = new THREE.PerspectiveCamera(58, W / H, 0.1, 400);
+    camera.position.set(0, 0, 32);
 
     let renderer: THREE.WebGLRenderer;
     try {
       renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
-    } catch {
-      return;
-    }
+    } catch { return; }
     renderer.setSize(W, H);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    renderer.setClearColor(0x020204, 1);
+    renderer.setClearColor(0x050508, 1);
     mountRef.current.appendChild(renderer.domElement);
 
-    // ── Crystalline Pulse Core ────────────────────────────────────────────
-    const coreGeo = new THREE.IcosahedronGeometry(4, 1);
+    // ── Background grid ────────────────────────────────────────────────
+    const gridPoints: THREE.Vector3[] = [];
+    const gridSize = 60, gridStep = 4;
+    for (let x = -gridSize; x <= gridSize; x += gridStep) {
+      gridPoints.push(new THREE.Vector3(x, -gridSize, -30));
+      gridPoints.push(new THREE.Vector3(x, gridSize, -30));
+    }
+    for (let y = -gridSize; y <= gridSize; y += gridStep) {
+      gridPoints.push(new THREE.Vector3(-gridSize, y, -30));
+      gridPoints.push(new THREE.Vector3(gridSize, y, -30));
+    }
+    const gridGeo = new THREE.BufferGeometry().setFromPoints(gridPoints);
+    const gridMat = new THREE.LineBasicMaterial({ color: 0x1a2a4a, transparent: true, opacity: 0.35 });
+    scene.add(new THREE.LineSegments(gridGeo, gridMat));
+
+    // ── Crystalline core ───────────────────────────────────────────────
+    const coreGeo = new THREE.IcosahedronGeometry(5, 2);
     const coreMat = new THREE.MeshPhysicalMaterial({
       color: 0xd4af37,
-      emissive: 0x8b6914,
-      emissiveIntensity: 0.4,
-      metalness: 0.95,
-      roughness: 0.05,
+      emissive: 0x7a5c00,
+      emissiveIntensity: 0.5,
+      metalness: 1.0,
+      roughness: 0.04,
       transparent: true,
-      opacity: 0.88,
-      wireframe: false,
+      opacity: 0.82,
     });
     const core = new THREE.Mesh(coreGeo, coreMat);
     scene.add(core);
 
-    // ── Core wireframe shell ─────────────────────────────────────────────
-    const wireGeo = new THREE.IcosahedronGeometry(4.3, 1);
-    const wireMat = new THREE.MeshBasicMaterial({
-      color: 0xd4af37,
-      wireframe: true,
-      transparent: true,
-      opacity: 0.12,
-    });
-    const wireCore = new THREE.Mesh(wireGeo, wireMat);
-    scene.add(wireCore);
+    // ── Outer geodesic shell ───────────────────────────────────────────
+    const shellGeo = new THREE.IcosahedronGeometry(5.6, 1);
+    const shellMat = new THREE.MeshBasicMaterial({ color: 0xd4af37, wireframe: true, transparent: true, opacity: 0.08 });
+    const shell = new THREE.Mesh(shellGeo, shellMat);
+    scene.add(shell);
 
-    // ── Outer glow ring ──────────────────────────────────────────────────
-    const ringGeo = new THREE.TorusGeometry(6.5, 0.04, 8, 100);
-    const ringMat = new THREE.MeshBasicMaterial({ color: 0xd4af37, transparent: true, opacity: 0.25 });
-    const ring1 = new THREE.Mesh(ringGeo, ringMat);
-    ring1.rotation.x = Math.PI / 3;
-    scene.add(ring1);
+    // ── Second outer shell ─────────────────────────────────────────────
+    const shell2Geo = new THREE.IcosahedronGeometry(7.2, 1);
+    const shell2Mat = new THREE.MeshBasicMaterial({ color: 0x3b82f6, wireframe: true, transparent: true, opacity: 0.045 });
+    const shell2 = new THREE.Mesh(shell2Geo, shell2Mat);
+    scene.add(shell2);
 
-    const ring2Geo = new THREE.TorusGeometry(8, 0.025, 8, 100);
-    const ring2Mat = new THREE.MeshBasicMaterial({ color: 0x3b82f6, transparent: true, opacity: 0.15 });
-    const ring2 = new THREE.Mesh(ring2Geo, ring2Mat);
-    ring2.rotation.x = Math.PI / 5;
-    ring2.rotation.z = Math.PI / 6;
-    scene.add(ring2);
+    // ── Glowing orbit rings ────────────────────────────────────────────
+    const makeRing = (r: number, tube: number, color: number, op: number, rx: number, rz: number) => {
+      const g = new THREE.TorusGeometry(r, tube, 6, 120);
+      const m = new THREE.MeshBasicMaterial({ color, transparent: true, opacity: op });
+      const mesh = new THREE.Mesh(g, m);
+      mesh.rotation.x = rx; mesh.rotation.z = rz;
+      return mesh;
+    };
+    const ring1 = makeRing(8.5, 0.03, 0xd4af37, 0.22, Math.PI / 3.5, 0);
+    const ring2 = makeRing(10.5, 0.02, 0x3b82f6, 0.15, -Math.PI / 5, Math.PI / 9);
+    const ring3 = makeRing(12.8, 0.015, 0x10b981, 0.1, Math.PI / 7, -Math.PI / 6);
+    scene.add(ring1, ring2, ring3);
 
-    const ring3Geo = new THREE.TorusGeometry(10, 0.015, 8, 100);
-    const ring3Mat = new THREE.MeshBasicMaterial({ color: 0x10b981, transparent: true, opacity: 0.1 });
-    const ring3 = new THREE.Mesh(ring3Geo, ring3Mat);
-    ring3.rotation.x = -Math.PI / 4;
-    ring3.rotation.y = Math.PI / 7;
-    scene.add(ring3);
-
-    // ── Network nodes ────────────────────────────────────────────────────
+    // ── Data nodes orbiting the core ───────────────────────────────────
     const nodeGroup = new THREE.Group();
-    const nodeCount = 32;
-    const nodePositions: THREE.Vector3[] = [];
-    const nodeMeshes: THREE.Mesh[] = [];
     const nodeColors = [0xd4af37, 0x3b82f6, 0x10b981, 0xef4444, 0xf59e0b];
-
-    for (let i = 0; i < nodeCount; i++) {
-      const theta = Math.random() * Math.PI * 2;
+    const nodes: { mesh: THREE.Mesh; speed: number; axis: THREE.Vector3; phase: number }[] = [];
+    for (let i = 0; i < 28; i++) {
       const phi = Math.acos(2 * Math.random() - 1);
-      const r = 9 + Math.random() * 8;
-      const pos = new THREE.Vector3(
-        r * Math.sin(phi) * Math.cos(theta),
-        r * Math.sin(phi) * Math.sin(theta),
-        r * Math.cos(phi)
-      );
-      nodePositions.push(pos);
-      const geo = new THREE.SphereGeometry(0.12 + Math.random() * 0.1, 8, 8);
-      const color = nodeColors[Math.floor(Math.random() * nodeColors.length)];
-      const mat = new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.7 });
+      const theta = Math.random() * Math.PI * 2;
+      const r = 11 + Math.random() * 7;
+      const geo = new THREE.SphereGeometry(0.1 + Math.random() * 0.08, 8, 8);
+      const mat = new THREE.MeshBasicMaterial({ color: nodeColors[i % nodeColors.length], transparent: true, opacity: 0.75 });
       const mesh = new THREE.Mesh(geo, mat);
-      mesh.position.copy(pos);
+      mesh.position.set(r * Math.sin(phi) * Math.cos(theta), r * Math.sin(phi) * Math.sin(theta), r * Math.cos(phi));
+      nodes.push({ mesh, speed: 0.05 + Math.random() * 0.08, axis: new THREE.Vector3(Math.random(), Math.random(), Math.random()).normalize(), phase: Math.random() * Math.PI * 2 });
       nodeGroup.add(mesh);
-      nodeMeshes.push(mesh);
     }
     scene.add(nodeGroup);
 
-    // ── Connection lines ─────────────────────────────────────────────────
+    // ── Connection lines ───────────────────────────────────────────────
     const lineGroup = new THREE.Group();
-    for (let i = 0; i < nodeCount; i++) {
-      for (let j = i + 1; j < nodeCount; j++) {
-        if (nodePositions[i].distanceTo(nodePositions[j]) < 9) {
-          const points = [nodePositions[i], nodePositions[j]];
-          const geo = new THREE.BufferGeometry().setFromPoints(points);
-          const mat = new THREE.LineBasicMaterial({
-            color: 0x3b82f6,
-            transparent: true,
-            opacity: 0.08,
-          });
+    for (let i = 0; i < nodes.length; i++) {
+      for (let j = i + 1; j < nodes.length; j++) {
+        const d = nodes[i].mesh.position.distanceTo(nodes[j].mesh.position);
+        if (d < 8) {
+          const pts = [nodes[i].mesh.position.clone(), nodes[j].mesh.position.clone()];
+          const geo = new THREE.BufferGeometry().setFromPoints(pts);
+          const mat = new THREE.LineBasicMaterial({ color: 0x3b82f6, transparent: true, opacity: 0.07 });
           lineGroup.add(new THREE.Line(geo, mat));
         }
       }
     }
     scene.add(lineGroup);
 
-    // ── Particle field ───────────────────────────────────────────────────
-    const pCount = 3500;
-    const pPositions = new Float32Array(pCount * 3);
-    const pSpeeds = new Float32Array(pCount);
-    for (let i = 0; i < pCount; i++) {
-      pPositions[i * 3] = (Math.random() - 0.5) * 80;
-      pPositions[i * 3 + 1] = (Math.random() - 0.5) * 80;
-      pPositions[i * 3 + 2] = (Math.random() - 0.5) * 80;
-      pSpeeds[i] = 0.2 + Math.random() * 0.8;
+    // ── Particle fields ────────────────────────────────────────────────
+    const mkParticles = (count: number, spread: number, color: number, size: number, opacity: number) => {
+      const arr = new Float32Array(count * 3);
+      for (let i = 0; i < count * 3; i++) arr[i] = (Math.random() - 0.5) * spread;
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute("position", new THREE.BufferAttribute(arr, 3));
+      const mat = new THREE.PointsMaterial({ color, size, transparent: true, opacity, blending: THREE.AdditiveBlending, sizeAttenuation: true });
+      return new THREE.Points(geo, mat);
+    };
+    const goldPts = mkParticles(4000, 90, 0xd4af37, 0.055, 0.55);
+    const bluePts = mkParticles(2000, 100, 0x3b82f6, 0.04, 0.38);
+    const whitePts = mkParticles(1200, 70, 0xffffff, 0.03, 0.2);
+    scene.add(goldPts, bluePts, whitePts);
+
+    // ── Ambient floating data-stream lines ─────────────────────────────
+    for (let i = 0; i < 14; i++) {
+      const len = 6 + Math.random() * 10;
+      const x = (Math.random() - 0.5) * 60;
+      const y = (Math.random() - 0.5) * 40;
+      const z = -20 - Math.random() * 15;
+      const pts = [new THREE.Vector3(x, y, z), new THREE.Vector3(x + len, y + Math.random() * 2, z)];
+      const geo = new THREE.BufferGeometry().setFromPoints(pts);
+      const color = Math.random() > 0.5 ? 0xd4af37 : 0x3b82f6;
+      const mat = new THREE.LineBasicMaterial({ color, transparent: true, opacity: 0.06 + Math.random() * 0.08 });
+      scene.add(new THREE.Line(geo, mat));
     }
-    const pGeo = new THREE.BufferGeometry();
-    pGeo.setAttribute("position", new THREE.BufferAttribute(pPositions, 3));
-    const pMat = new THREE.PointsMaterial({
-      color: 0xd4af37,
-      size: 0.06,
-      transparent: true,
-      opacity: 0.5,
-      blending: THREE.AdditiveBlending,
-      sizeAttenuation: true,
-    });
-    const particles = new THREE.Points(pGeo, pMat);
-    scene.add(particles);
 
-    // Blue particles
-    const bp = new Float32Array(1500 * 3);
-    for (let i = 0; i < 1500 * 3; i++) bp[i] = (Math.random() - 0.5) * 90;
-    const bpGeo = new THREE.BufferGeometry();
-    bpGeo.setAttribute("position", new THREE.BufferAttribute(bp, 3));
-    const bpMat = new THREE.PointsMaterial({ color: 0x3b82f6, size: 0.04, transparent: true, opacity: 0.4, blending: THREE.AdditiveBlending });
-    const blueParticles = new THREE.Points(bpGeo, bpMat);
-    scene.add(blueParticles);
+    // ── Lights ─────────────────────────────────────────────────────────
+    scene.add(new THREE.AmbientLight(0x080818, 1));
+    const gLight = new THREE.PointLight(0xd4af37, 5, 35);
+    gLight.position.set(0, 0, 10);
+    scene.add(gLight);
+    const bLight = new THREE.PointLight(0x3b82f6, 3, 50);
+    bLight.position.set(-15, 10, 5);
+    scene.add(bLight);
+    const eLight = new THREE.PointLight(0x10b981, 2, 40);
+    eLight.position.set(12, -10, 0);
+    scene.add(eLight);
 
-    // ── Lights ───────────────────────────────────────────────────────────
-    scene.add(new THREE.AmbientLight(0x0a0a1a, 1));
+    // ── GSAP anims ─────────────────────────────────────────────────────
+    gsap.to(core.scale, { x: 1.1, y: 1.1, z: 1.1, duration: 2.5, repeat: -1, yoyo: true, ease: "sine.inOut" });
+    gsap.to(coreMat, { emissiveIntensity: 0.9, duration: 2.5, repeat: -1, yoyo: true, ease: "sine.inOut" });
 
-    const goldLight = new THREE.PointLight(0xd4af37, 4, 30);
-    goldLight.position.set(0, 0, 8);
-    scene.add(goldLight);
+    const ctx = gsap.context(() => {
+      gsap.from(".ui-brand", { opacity: 0, x: -24, duration: 1.1, delay: 0.3, ease: "power3.out" });
+      gsap.from(".ui-headline", { opacity: 0, y: 32, duration: 1.3, delay: 0.65, ease: "power4.out" });
+      gsap.from(".ui-sub", { opacity: 0, y: 16, duration: 1, delay: 1.1, ease: "power3.out" });
+      gsap.from(".ui-cta", { opacity: 0, y: 16, stagger: 0.12, duration: 0.9, delay: 1.4, ease: "back.out(1.4)" });
+      gsap.from(".ui-card", { opacity: 0, scale: 0.9, stagger: 0.1, duration: 0.9, delay: 1.7, ease: "back.out(1.2)" });
+      gsap.from(".ui-metric", { opacity: 0, y: 12, stagger: 0.08, duration: 0.8, delay: 2.0, ease: "power3.out" });
+    }, uiRef);
 
-    const blueLight = new THREE.PointLight(0x3b82f6, 3, 40);
-    blueLight.position.set(-12, 8, 5);
-    scene.add(blueLight);
-
-    const greenLight = new THREE.PointLight(0x10b981, 2, 35);
-    greenLight.position.set(12, -8, 0);
-    scene.add(greenLight);
-
-    // ── GSAP pulse animation on core ─────────────────────────────────────
-    const pulseTl = gsap.timeline({ repeat: -1, yoyo: true });
-    pulseTl.to(core.scale, { x: 1.12, y: 1.12, z: 1.12, duration: 2.2, ease: "sine.inOut" });
-    pulseTl.to(coreMat, { emissiveIntensity: 0.9, duration: 2.2, ease: "sine.inOut" }, 0);
-
-    const wirePulse = gsap.timeline({ repeat: -1, yoyo: true });
-    wirePulse.to(wireCore.scale, { x: 1.08, y: 1.08, z: 1.08, duration: 3, ease: "sine.inOut" });
-    wirePulse.to(wireMat, { opacity: 0.25, duration: 3, ease: "sine.inOut" }, 0);
-
-    // ── Mouse parallax ───────────────────────────────────────────────────
-    let mx = 0, my = 0, tx = 0, ty = 0;
+    // ── Mouse parallax ─────────────────────────────────────────────────
+    let mx = 0, my = 0;
     const onMouse = (e: MouseEvent) => {
       mx = (e.clientX / W - 0.5) * 2;
       my = -(e.clientY / H - 0.5) * 2;
     };
     window.addEventListener("mousemove", onMouse);
 
-    // ── Text entrance ────────────────────────────────────────────────────
-    const ctx = gsap.context(() => {
-      gsap.from(".land-tag", { opacity: 0, y: 30, duration: 1.2, delay: 0.4, ease: "power3.out" });
-      gsap.from(".land-word", { opacity: 0, y: 80, duration: 1.4, stagger: 0.08, delay: 0.8, ease: "power4.out" });
-      gsap.from(".land-sub", { opacity: 0, y: 20, duration: 1, delay: 1.8, ease: "power3.out" });
-      gsap.from(".land-cta", { opacity: 0, y: 20, scale: 0.95, duration: 0.9, stagger: 0.12, delay: 2.1, ease: "back.out(1.4)" });
-      gsap.from(".land-metric", { opacity: 0, x: -30, duration: 0.8, stagger: 0.1, delay: 2.5, ease: "power3.out" });
-    }, overlayRef);
-
-    // ── Render loop ──────────────────────────────────────────────────────
     const clock = new THREE.Clock();
     let animId: number;
-
     const animate = () => {
       animId = requestAnimationFrame(animate);
       const t = clock.getElapsedTime();
 
-      tx += (mx * 2 - tx) * 0.04;
-      ty += (my * 1.2 - ty) * 0.04;
-      camera.position.x = tx;
-      camera.position.y = ty;
+      camera.position.x += (mx * 2.5 - camera.position.x) * 0.035;
+      camera.position.y += (my * 1.8 - camera.position.y) * 0.035;
       camera.lookAt(0, 0, 0);
 
-      core.rotation.y += 0.004;
-      core.rotation.x = Math.sin(t * 0.3) * 0.15;
-      wireCore.rotation.y -= 0.003;
-      wireCore.rotation.z = Math.sin(t * 0.2) * 0.1;
+      core.rotation.y += 0.003;
+      core.rotation.x = Math.sin(t * 0.25) * 0.12;
+      shell.rotation.y -= 0.0025;
+      shell.rotation.z = Math.sin(t * 0.18) * 0.08;
+      shell2.rotation.y += 0.002;
+      shell2.rotation.x = Math.cos(t * 0.15) * 0.06;
 
-      ring1.rotation.z += 0.006;
-      ring2.rotation.z -= 0.004;
-      ring3.rotation.y += 0.003;
+      ring1.rotation.z += 0.007;
+      ring2.rotation.z -= 0.005;
+      ring3.rotation.y += 0.004;
 
-      nodeGroup.rotation.y = t * 0.07;
-      lineGroup.rotation.y = t * 0.07;
-
-      particles.rotation.y = t * 0.015;
-      blueParticles.rotation.y = -t * 0.012;
-      blueParticles.rotation.x = t * 0.008;
-
-      // Pulsing gold light
-      goldLight.intensity = 3.5 + Math.sin(t * 1.8) * 1.5;
-      goldLight.position.x = Math.sin(t * 0.5) * 3;
-      goldLight.position.y = Math.cos(t * 0.4) * 3;
-
-      blueLight.intensity = 2.5 + Math.sin(t * 1.3 + 1) * 1;
-      blueLight.position.x = -12 + Math.sin(t * 0.3) * 4;
+      nodeGroup.rotation.y = t * 0.05;
+      lineGroup.rotation.y = t * 0.05;
 
       // Twinkling nodes
-      nodeMeshes.forEach((mesh, i) => {
-        const mat = mesh.material as THREE.MeshBasicMaterial;
-        mat.opacity = 0.4 + 0.5 * Math.abs(Math.sin(t * 0.8 + i * 0.4));
+      nodes.forEach((n, i) => {
+        const mat = n.mesh.material as THREE.MeshBasicMaterial;
+        mat.opacity = 0.35 + 0.55 * Math.abs(Math.sin(t * 0.7 + i * 0.5));
       });
+
+      goldPts.rotation.y = t * 0.011;
+      goldPts.rotation.x = t * 0.006;
+      bluePts.rotation.y = -t * 0.009;
+      whitePts.rotation.z = t * 0.005;
+
+      gLight.intensity = 4 + Math.sin(t * 1.8) * 1.6;
+      gLight.position.set(Math.sin(t * 0.4) * 4, Math.cos(t * 0.35) * 4, 10);
+      bLight.intensity = 2.5 + Math.sin(t * 1.2 + 1) * 0.8;
 
       renderer.render(scene, camera);
     };
     animate();
 
-    // ── Resize ───────────────────────────────────────────────────────────
     const onResize = () => {
       const nw = window.innerWidth, nh = window.innerHeight;
       camera.aspect = nw / nh;
@@ -257,212 +226,153 @@ export default function Landing() {
       cancelAnimationFrame(animId);
       window.removeEventListener("mousemove", onMouse);
       window.removeEventListener("resize", onResize);
-      pulseTl.kill();
-      wirePulse.kill();
       ctx.revert();
-      if (mountRef.current?.contains(renderer.domElement)) {
-        mountRef.current.removeChild(renderer.domElement);
-      }
+      if (mountRef.current?.contains(renderer.domElement)) mountRef.current.removeChild(renderer.domElement);
       renderer.dispose();
     };
   }, []);
 
   return (
-    <div className="relative w-screen h-screen overflow-hidden select-none" style={{ background: "#020204" }}>
-      {/* ── 3D Canvas ── */}
+    <div className="relative w-screen h-screen overflow-hidden select-none" style={{ background: "#050508" }}>
+      {/* ── Canvas ── */}
       <div ref={mountRef} className="absolute inset-0 z-0" />
 
-      {/* ── Radial vignette ── */}
-      <div
-        className="absolute inset-0 z-10 pointer-events-none"
-        style={{
-          background: "radial-gradient(ellipse 70% 60% at 50% 50%, transparent 40%, rgba(2,2,4,0.55) 100%)",
-        }}
-      />
+      {/* ── Vignette ── */}
+      <div className="absolute inset-0 z-10 pointer-events-none" style={{
+        background: "radial-gradient(ellipse 75% 70% at 50% 50%, transparent 30%, rgba(5,5,8,0.62) 100%)"
+      }} />
 
-      {/* ── Ambient bottom gradient ── */}
-      <div
-        className="absolute bottom-0 left-0 right-0 h-40 z-10 pointer-events-none"
-        style={{ background: "linear-gradient(to top, rgba(2,2,4,0.95), transparent)" }}
-      />
+      {/* ── UI layer ── */}
+      <div ref={uiRef} className="absolute inset-0 z-20 pointer-events-none">
 
-      {/* ── Ambient top gradient ── */}
-      <div
-        className="absolute top-0 left-0 right-0 h-24 z-10 pointer-events-none"
-        style={{ background: "linear-gradient(to bottom, rgba(2,2,4,0.8), transparent)" }}
-      />
-
-      {/* ── Nav ── */}
-      <nav className="absolute top-0 left-0 right-0 z-30 flex items-center justify-between px-8 py-6 md:px-14">
-        <div className="flex items-center gap-3">
-          <div
-            className="w-8 h-8 rounded-lg flex items-center justify-center"
-            style={{ background: "rgba(212,175,55,0.15)", border: "1px solid rgba(212,175,55,0.4)" }}
-          >
-            <div
-              className="w-3 h-3 rounded-full animate-pulse"
-              style={{ background: "#D4AF37", boxShadow: "0 0 8px #D4AF37" }}
-            />
+        {/* ─── TOP-LEFT: brand + headline ─── */}
+        <div className="absolute top-8 left-8 md:top-10 md:left-12 pointer-events-auto" style={{ maxWidth: 420 }}>
+          {/* Brand */}
+          <div className="ui-brand flex items-center gap-2.5 mb-7">
+            <div className="w-6 h-6 rounded-md flex items-center justify-center"
+              style={{ background: "rgba(212,175,55,0.12)", border: "1px solid rgba(212,175,55,0.35)" }}>
+              <div className="w-2 h-2 rounded-full animate-pulse"
+                style={{ background: "#D4AF37", boxShadow: "0 0 6px #D4AF37" }} />
+            </div>
+            <span className="text-sm font-bold tracking-tight" style={{ color: "rgba(253,251,247,0.75)", letterSpacing: "-0.01em" }}>
+              BurnoutIQ
+            </span>
+            <div className="ml-2 px-2 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-widest"
+              style={{ background: "rgba(212,175,55,0.1)", border: "1px solid rgba(212,175,55,0.22)", color: "rgba(212,175,55,0.8)" }}>
+              Enterprise
+            </div>
           </div>
-          <span
-            className="text-lg font-black tracking-tight"
-            style={{ color: "#FDFBF7", letterSpacing: "-0.02em" }}
-          >
-            BurnoutIQ
-          </span>
-        </div>
 
-        <button
-          data-testid="button-nav-login"
-          onClick={() => setLocation("/login")}
-          className="text-sm font-semibold transition-all duration-300 hover:scale-105"
-          style={{
-            color: "#D4AF37",
-            border: "1px solid rgba(212,175,55,0.35)",
-            padding: "8px 22px",
-            borderRadius: "100px",
-            background: "rgba(212,175,55,0.06)",
-            backdropFilter: "blur(8px)",
-          }}
-        >
-          Sign In
-        </button>
-      </nav>
+          {/* Headline */}
+          <h1 className="ui-headline font-black leading-[1.02] mb-4"
+            style={{ fontSize: "clamp(2rem, 3.8vw, 3.4rem)", color: "#FDFBF7", letterSpacing: "-0.035em" }}>
+            Predict burnout.<br />
+            <span style={{
+              color: "transparent",
+              backgroundImage: "linear-gradient(120deg, #D4AF37 0%, #f0d878 55%, #c9a227 100%)",
+              WebkitBackgroundClip: "text", backgroundClip: "text"
+            }}>Before it happens.</span>
+          </h1>
 
-      {/* ── Main Overlay Content ── */}
-      <div
-        ref={overlayRef}
-        className="absolute inset-0 z-20 flex flex-col items-center justify-center text-center px-6"
-      >
-        {/* Tag */}
-        <div
-          className="land-tag inline-flex items-center gap-2 mb-8"
-          style={{
-            background: "rgba(212,175,55,0.08)",
-            border: "1px solid rgba(212,175,55,0.2)",
-            borderRadius: "100px",
-            padding: "6px 18px",
-            backdropFilter: "blur(12px)",
-          }}
-        >
-          <div className="w-1.5 h-1.5 rounded-full bg-[#D4AF37] animate-pulse" />
-          <span
-            className="text-xs font-semibold uppercase tracking-[0.28em]"
-            style={{ color: "rgba(212,175,55,0.9)" }}
-          >
-            Enterprise AI Platform
-          </span>
-        </div>
+          {/* Sub */}
+          <p className="ui-sub mb-8 font-light"
+            style={{ color: "rgba(253,251,247,0.38)", fontSize: "0.95rem", lineHeight: 1.7, maxWidth: 340 }}>
+            Enterprise AI that reads 50+ behavioral signals and alerts you 30–60 days early.
+          </p>
 
-        {/* Headline */}
-        <h1
-          className="font-black leading-none mb-6"
-          style={{
-            fontSize: "clamp(2.8rem, 7vw, 7.5rem)",
-            letterSpacing: "-0.03em",
-            maxWidth: "820px",
-          }}
-        >
-          {"Predict Workforce".split(" ").map((w) => (
-            <span key={w} className="inline-block overflow-hidden mr-[0.2em]">
-              <span className="land-word inline-block" style={{ color: "#FDFBF7" }}>{w}</span>
-            </span>
-          ))}
-          <br />
-          <span className="inline-block overflow-hidden">
-            <span
-              className="land-word inline-block"
+          {/* CTAs */}
+          <div className="flex items-center gap-3">
+            <button
+              data-testid="button-get-started"
+              className="ui-cta font-bold text-sm transition-all duration-300 hover:scale-105 hover:brightness-110"
+              onClick={() => setLocation("/login")}
               style={{
-                color: "transparent",
-                backgroundImage: "linear-gradient(135deg, #D4AF37 0%, #f5d98b 50%, #D4AF37 100%)",
-                WebkitBackgroundClip: "text",
-                backgroundClip: "text",
-              }}
-            >
-              Burnout.
-            </span>
-          </span>
-        </h1>
-
-        {/* Subheading */}
-        <p
-          className="land-sub mb-12 font-light"
-          style={{
-            color: "rgba(253,251,247,0.45)",
-            fontSize: "clamp(0.95rem, 1.6vw, 1.25rem)",
-            maxWidth: "480px",
-            lineHeight: 1.7,
-          }}
-        >
-          AI-powered workforce intelligence that detects burnout risk
-          30–60 days before it becomes a crisis.
-        </p>
-
-        {/* CTAs */}
-        <div className="flex flex-col sm:flex-row gap-4 items-center">
-          <button
-            data-testid="button-get-started"
-            onClick={() => setLocation("/login")}
-            className="land-cta relative group font-bold transition-all duration-300 hover:scale-105"
-            style={{
-              background: "linear-gradient(135deg, #D4AF37 0%, #ebd074 100%)",
-              color: "#0a0a0a",
-              padding: "16px 40px",
-              borderRadius: "100px",
-              fontSize: "0.95rem",
-              letterSpacing: "0.02em",
-              boxShadow: "0 0 40px rgba(212,175,55,0.35), 0 8px 32px rgba(212,175,55,0.2)",
-            }}
-          >
-            Get Started
-          </button>
-
-          <button
-            data-testid="button-view-platform"
-            onClick={() => setLocation("/login")}
-            className="land-cta font-semibold transition-all duration-300 hover:scale-105"
-            style={{
-              background: "rgba(253,251,247,0.04)",
-              color: "rgba(253,251,247,0.8)",
-              padding: "16px 40px",
-              borderRadius: "100px",
-              fontSize: "0.95rem",
-              border: "1px solid rgba(253,251,247,0.14)",
-              backdropFilter: "blur(12px)",
-            }}
-          >
-            View Platform
-          </button>
+                background: "linear-gradient(135deg, #D4AF37 0%, #ebd074 100%)",
+                color: "#0a0a0a", padding: "12px 28px", borderRadius: "100px",
+                letterSpacing: "0.02em",
+                boxShadow: "0 0 32px rgba(212,175,55,0.3), 0 6px 20px rgba(212,175,55,0.18)",
+              }}>
+              Get Started
+            </button>
+            <button
+              data-testid="button-sign-in"
+              className="ui-cta font-medium text-sm transition-all duration-300 hover:scale-105"
+              onClick={() => setLocation("/login")}
+              style={{
+                background: "rgba(255,255,255,0.04)", color: "rgba(253,251,247,0.6)",
+                padding: "12px 24px", borderRadius: "100px",
+                border: "1px solid rgba(255,255,255,0.1)",
+                backdropFilter: "blur(12px)",
+              }}>
+              Sign In
+            </button>
+          </div>
         </div>
 
-        {/* Live metrics strip */}
-        <div
-          className="absolute bottom-10 left-1/2 -translate-x-1/2 flex items-center gap-8 sm:gap-12"
-          style={{ whiteSpace: "nowrap" }}
-        >
+        {/* ─── BOTTOM-LEFT: metrics ─── */}
+        <div className="absolute bottom-10 left-8 md:left-12 flex items-end gap-8 pointer-events-none">
           {[
-            { value: "94%", label: "Prediction Accuracy" },
-            { value: "50+", label: "Behavioral Signals" },
-            { value: "1,247", label: "Employees Analyzed" },
+            { value: "94%", label: "Accuracy" },
+            { value: "50+", label: "Signals" },
+            { value: "30d", label: "Early warning" },
           ].map((m) => (
-            <div key={m.label} className="land-metric flex flex-col items-center gap-1">
-              <span
-                className="text-xl font-black"
-                style={{ color: "#D4AF37", textShadow: "0 0 16px rgba(212,175,55,0.5)" }}
-              >
-                {m.value}
-              </span>
-              <span
-                className="text-xs font-medium uppercase tracking-widest"
-                style={{ color: "rgba(253,251,247,0.25)", letterSpacing: "0.18em" }}
-              >
-                {m.label}
-              </span>
+            <div key={m.label} className="ui-metric flex flex-col gap-0.5">
+              <span className="text-2xl font-black" style={{
+                color: "#D4AF37",
+                textShadow: "0 0 18px rgba(212,175,55,0.45)",
+                letterSpacing: "-0.03em"
+              }}>{m.value}</span>
+              <span className="text-[10px] font-semibold uppercase tracking-[0.2em]"
+                style={{ color: "rgba(253,251,247,0.22)" }}>{m.label}</span>
             </div>
           ))}
         </div>
 
-        {/* Scroll cue removed — single screen */}
+        {/* ─── BOTTOM-RIGHT: compliance badge ─── */}
+        <div className="absolute bottom-10 right-8 md:right-12 pointer-events-none">
+          <div className="ui-card flex items-center gap-2 px-3.5 py-2.5 rounded-xl"
+            style={{
+              background: "rgba(10,10,16,0.65)", backdropFilter: "blur(16px)",
+              border: "1px solid rgba(212,175,55,0.12)",
+              boxShadow: "0 4px 24px rgba(0,0,0,0.35)",
+            }}>
+            <div className="w-1.5 h-1.5 rounded-full bg-[#10b981] animate-pulse" />
+            <span className="text-[11px] font-medium" style={{ color: "rgba(253,251,247,0.38)" }}>
+              GDPR Compliant · SOC 2 Ready
+            </span>
+          </div>
+        </div>
+
+        {/* ─── TOP-RIGHT: live status cards ─── */}
+        <div className="absolute top-8 right-8 md:top-10 md:right-12 flex flex-col gap-3 pointer-events-none"
+          style={{ width: 185 }}>
+          {[
+            { label: "Company Health", value: "78/100", color: "#10b981", dot: "#10b981" },
+            { label: "High Risk", value: "89 employees", color: "#ef4444", dot: "#ef4444" },
+            { label: "Prediction Active", value: "Live", color: "#3b82f6", dot: "#3b82f6" },
+          ].map((c) => (
+            <div key={c.label} className="ui-card rounded-xl px-4 py-3"
+              style={{
+                background: "rgba(8,8,14,0.6)", backdropFilter: "blur(18px)",
+                border: "1px solid rgba(255,255,255,0.07)",
+                boxShadow: "0 4px 24px rgba(0,0,0,0.4)",
+              }}>
+              <div className="flex items-center gap-1.5 mb-1">
+                <div className="w-1.5 h-1.5 rounded-full animate-pulse" style={{ background: c.dot, boxShadow: `0 0 6px ${c.dot}` }} />
+                <span className="text-[10px] font-semibold uppercase tracking-widest"
+                  style={{ color: "rgba(253,251,247,0.25)" }}>{c.label}</span>
+              </div>
+              <span className="text-base font-bold" style={{ color: c.color, letterSpacing: "-0.02em" }}>{c.value}</span>
+            </div>
+          ))}
+        </div>
+
+        {/* ─── CENTER BOTTOM: scroll-free indicator ─── */}
+        <div className="absolute bottom-10 left-1/2 -translate-x-1/2 pointer-events-none flex flex-col items-center gap-1.5">
+          <div className="w-px h-8 animate-pulse" style={{ background: "linear-gradient(to bottom, rgba(212,175,55,0.5), transparent)" }} />
+          <span className="text-[9px] font-semibold uppercase tracking-[0.25em]"
+            style={{ color: "rgba(253,251,247,0.15)" }}>Live Intelligence</span>
+        </div>
       </div>
     </div>
   );
