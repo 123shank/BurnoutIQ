@@ -1,6 +1,6 @@
-# [Project name]
+# BurnoutIQ
 
-_Replace the heading above with the project's name, and this line with one sentence describing what this app does for users._
+Enterprise AI Workforce Intelligence Platform that predicts employee burnout risk using HRMS-exported data. Premium luxury design inspired by Apple, Rolex, and Jacob & Co.
 
 ## Run & Operate
 
@@ -14,6 +14,7 @@ _Replace the heading above with the project's name, and this line with one sente
 ## Stack
 
 - pnpm workspaces, Node.js 24, TypeScript 5.9
+- Frontend: React + Vite, Three.js (3D), GSAP + ScrollTrigger (animations)
 - API: Express 5
 - DB: PostgreSQL + Drizzle ORM
 - Validation: Zod (`zod/v4`), `drizzle-zod`
@@ -22,23 +23,36 @@ _Replace the heading above with the project's name, and this line with one sente
 
 ## Where things live
 
-_Populate as you build — short repo map plus pointers to the source-of-truth file for DB schema, API contracts, theme files, etc._
+- `artifacts/burnoutiq/` — React+Vite frontend (landing page + login)
+  - `src/pages/Landing.tsx` — Single-screen cinematic 3D landing page
+  - `src/pages/Login.tsx` — Premium login page with 3D globe background
+- `artifacts/api-server/` — Express backend
 
 ## Architecture decisions
 
-_Populate as you build — non-obvious choices a reader couldn't infer from the code (3-5 bullets)._
+- Landing page is single-screen (no scroll) — pure cinematic 3D with minimal text overlay
+- Three.js scenes include graceful WebGL fallback (try/catch) so page renders even without GPU
+- "Get Started" and "Sign In" both route to `/login`
+- Login page simulates auth with 1.8s delay (backend integration pending)
+- Color system: Deep Graphite #020204 bg, Champagne Gold #D4AF37, Platinum Ivory #FDFBF7
 
 ## Product
 
-_Describe the high-level user-facing capabilities of this app once they exist._
+- Landing page: fullscreen 3D crystalline icosahedron core + particle network + orbit rings + mouse parallax
+- Login page: rotating wireframe globe background + glass morphism card + show/hide password + remember me
+- Dashboard: planned (post-login destination)
 
 ## User preferences
 
-_Populate as you build — explicit user instructions worth remembering across sessions._
+- No emojis in the UI
+- Single-screen landing page — no scrolling sections
+- Premium luxury aesthetic: Apple/Rolex level quality
+- "Get Started" → `/login`, "Sign In" → `/login`
 
 ## Gotchas
 
-_Populate as you build — sharp edges, "always run X before Y" rules._
+- WebGL context cannot be created in headless/screenshot environments — this is expected; in real browsers Three.js renders fully
+- Do NOT use `pnpm dev` at workspace root — use workflow runner or `pnpm --filter @workspace/burnoutiq run dev`
 
 ## Pointers
 
