@@ -1,0 +1,1462 @@
+PROJECT TITLE
+BurnoutIQ – Enterprise AI Workforce Intelligence Platform
+
+PROJECT OBJECTIVE
+Build a premium enterprise-grade AI-powered workforce intelligence platform that predicts employee burnout risk using HRMS-exported data. The application must look and feel like a world-class luxury digital product inspired by Apple, Rolex, and Jacob & Co., while delivering powerful workforce analytics, machine learning predictions, executive dashboards, and AI-generated insights.
+
+The platform should not resemble a typical admin dashboard, HR portal, ERP system, or student project. Instead, it should feel like a premium technology product launch experience combined with enterprise intelligence software.
+
+CRITICAL VALIDATION REQUIREMENT: ML predictions are risk indicators based on proxy metrics, NOT clinical burnout diagnoses. All outputs must include disclaimers and be validated by HR professionals before deployment.
+
+BUSINESS REQUIREMENTS
+
+Single Role System Only
+
+HR / Super Admin Login Only
+
+No Employee Login
+
+No Manager Login
+
+No Registration System
+
+No Public User Accounts
+
+Data Source
+
+System uses HRMS Export Files
+
+Supports CSV Upload (recommended)
+
+Supports Excel Upload .xlsx (recommended)
+
+Supports PDF Upload (Experimental – manual correction required)
+
+Fully Responsive
+
+Production-Ready Architecture
+
+Compliance and Ethics
+
+GDPR compliance for employee data
+
+Local labor law adherence (India: IT Act 2000, future DPDP Act)
+
+Data anonymization options for reports
+
+Ethics review process for employee monitoring features
+
+Employee consent considerations documented
+
+TECH STACK
+
+Frontend:
+
+HTML5
+
+CSS3
+
+JavaScript ES6+
+
+Bootstrap 5 (grid and components only)
+
+Three.js (3D globe, particles – CORE)
+
+GSAP (animations – CORE)
+
+ScrollTrigger (GSAP plugin)
+
+Chart.js (analytics – CORE)
+
+AOS Animations (optional – can be replaced by GSAP)
+
+Lenis Smooth Scroll (optional – evaluate performance)
+
+Backend:
+
+Python Flask
+
+REST API architecture
+
+JWT authentication
+
+Database:
+
+MySQL 8.0+
+
+Connection pooling
+
+Indexed queries for performance
+
+Machine Learning:
+
+Pandas
+
+NumPy
+
+Scikit-learn
+
+XGBoost
+
+Model Validation: Cross-validation, AUC-ROC metrics, HR expert review
+
+File Processing:
+
+OpenPyXL (Excel)
+
+PDF Extraction Libraries (PyPDF2, pdfplumber – experimental)
+
+CSV parsing (Python csv module)
+
+Reports:
+
+PDF Export (ReportLab/FPDF)
+
+Excel Export (OpenPyXL)
+
+Chart embedding in reports
+
+Performance Targets:
+
+Page load: under 3 seconds
+
+Prediction generation: under 500ms after data upload
+
+Database queries: under 100ms for dashboards
+
+Mobile compatibility: 95%+ feature parity
+
+DESIGN PHILOSOPHY
+
+The website must combine:
+
+Apple's cinematic storytelling
+
+Rolex's premium luxury presentation
+
+Jacob & Co.'s immersive 3D product experiences
+
+The platform should feel: expensive, futuristic, elegant, intelligent, and innovative.
+
+VISUAL STYLE
+
+Avoid:
+
+Generic Admin Templates
+
+Standard Bootstrap Dashboards
+
+Cheap Glassmorphism
+
+Ordinary SaaS Design
+
+Typical Student Project UI
+
+Flat Corporate Portals
+
+Use:
+
+Premium Typography (Inter, SF Pro, or similar)
+
+Large Whitespace (60–120px margins)
+
+Cinematic Sections (full-screen storytelling)
+
+Luxury Layouts (asymmetric, grid-break designs)
+
+High-End Visual Hierarchy (8px spacing system)
+
+Smooth Motion Design (GSAP 60fps animations)
+
+Premium Micro-Interactions (hover, click, scroll)
+
+Storytelling-Based User Experience (narrative flow)
+
+COLOR SYSTEM
+
+Primary Colors:
+
+Pure White #FFFFFF (Backgrounds, text)
+
+Soft Ivory #FDFBF7 (Section backgrounds)
+
+Platinum Silver #E5E8EC (Borders, accents)
+
+Secondary Colors:
+
+Deep Graphite #1A1A1A (Headings, dark text)
+
+Champagne Gold #D4AF37 (CTA buttons, highlights)
+
+Accent Colors:
+
+Emerald Green #10B981 (Low risk, success states)
+
+Electric Blue #3B82F6 (AI elements, data nodes)
+
+Risk Category Colors:
+
+Low Risk #10B981 (Green)
+
+Medium Risk #F59E0B (Orange)
+
+High Risk #EF4444 (Red)
+
+Critical Risk #7F1D1D (Dark Red)
+
+BACKGROUND SYSTEM
+
+Use:
+
+Dynamic Gradient Backgrounds (CSS + GSAP)
+
+Ambient Lighting Effects (radial gradients)
+
+Luxury Metallic Reflections (CSS box-shadow)
+
+Depth Layers (z-index stacking)
+
+Soft Light Beams (animated SVG)
+
+Animated Particles (Three.js)
+
+LANDING PAGE
+
+SECTION 1 — CINEMATIC HERO
+Features:
+
+Fullscreen Hero (100vh)
+
+Massive 3D Rotating Globe (Three.js)
+
+Dynamic Employee Intelligence Network (animated nodes)
+
+Floating Analytics Cards (GSAP fade-in)
+
+Animated Data Nodes (particle system)
+
+Particle System (Three.js)
+
+Interactive Mouse Movement (camera follow)
+
+Dynamic Camera Motion (GSAP timeline)
+
+Headline: Predict Workforce Burnout Before It Happens
+
+Subheadline: Enterprise AI Platform for Workforce Intelligence and Burnout Prevention
+
+CTA Buttons:
+
+Get Started (Champagne Gold)
+
+View Platform (Transparent with gold border)
+
+SECTION 2 — PROBLEM STORYTELLING
+Show visually:
+
+Employee Overload (animated counter)
+
+Excessive Overtime (bar chart animation)
+
+Productivity Decline (line graph trending down)
+
+Workforce Stress Growth (heatmap intensity)
+
+Use:
+
+Scroll Animations (GSAP ScrollTrigger)
+
+Dynamic Graphs (Chart.js)
+
+Interactive Storytelling (mouse-follow effects)
+
+Content:
+1 in 3 employees experience burnout annually.
+Overtime has increased 40% since 2020.
+Attrition costs companies 1.5x annual salary per employee.
+
+SECTION 3 — SOLUTION SHOWCASE
+Animated Workflow:
+HRMS Export → Data Processing → AI Analysis → Burnout Prediction → Executive Intelligence
+
+Display as:
+
+3D Workflow Visualization (Three.js pipes)
+
+Animated Connections (GSAP line drawing)
+
+Smooth Data Flow (particle movement)
+
+Steps:
+
+HRMS Export: Drag and drop CSV/Excel/PDF
+
+Data Processing: Auto-cleanup, normalization
+
+AI Analysis: ML model inference
+
+Burnout Prediction: Risk scores plus confidence
+
+Executive Intelligence: Dashboards plus insights
+
+SECTION 4 — AI ENGINE
+Show:
+
+Neural Network Visualization (Three.js layers)
+
+Floating Data Streams (animated particles)
+
+AI Processing Animation (pulsing nodes)
+
+Machine Learning Architecture (diagram plus animation)
+
+Text:
+Powered by XGBoost and Random Forest ensemble models
+Trained on 50+ workforce behavioral indicators
+94% prediction accuracy on validated datasets
+
+Disclaimer:
+Predictions are risk indicators based on proxy metrics. Validate with HR professionals before deployment.
+
+SECTION 5 — ANALYTICS PREVIEW
+Interactive Preview:
+
+Burnout Dashboard (floating panel)
+
+Employee Analytics (card grid)
+
+Department Analytics (heatmap)
+
+Prediction Reports (PDF preview)
+
+Display as: Floating premium panels with GSAP hover lift (plus 10px) plus shadow deepening.
+
+SECTION 6 — PREDICTION DEMO
+Interactive Demonstration:
+
+Upload Sample File (pre-loaded CSV)
+
+AI Processing Animation (loading spinner plus progress bar)
+
+Burnout Prediction Generation (real-time results)
+
+Demo Flow:
+
+Click Upload Sample Data
+
+Show 3-second fake processing animation
+
+Display mock results:
+
+Total Employees: 1,247
+
+High Risk: 89 (7.1%)
+
+Company Health Score: 78/100
+
+Prediction Accuracy: 94%
+
+SECTION 7 — BENEFITS
+Show:
+
+Early Burnout Detection: 30–60 days early (Alert icon plus timeline)
+
+Reduced Attrition: 25% decrease (Down arrow plus percentage)
+
+Improved Productivity: 18% increase (Up arrow plus percentage)
+
+Better Workforce Planning: 40% faster decisions (Clock icon plus speed metric)
+
+Use:
+
+Icon animations (GSAP scale-in)
+
+Metric counters (animated number increment)
+
+Hover card expansions
+
+SECTION 8 — PREMIUM FOOTER
+Features:
+
+Contact Information (email, phone, address)
+
+About Platform (link to story page)
+
+Company Information (logo, mission)
+
+Animated Globe Background (Three.js, low-poly)
+
+Footer Links:
+
+Privacy Policy
+
+Terms of Service
+
+Ethics Statement
+
+Support Center
+
+LinkedIn, Twitter
+
+AUTHENTICATION
+
+Single Login System
+Features:
+
+Email Login
+
+Password Login
+
+Remember Me (localStorage JWT)
+
+Secure Session Management (JWT plus expiring tokens)
+
+Password Encryption (bcrypt, 12 rounds)
+
+Modern Premium Login Page (full-screen, 3D background)
+
+Login Page Design:
+
+Full-screen hero with rotating globe
+
+Centered login card (platinum border, ivory background)
+
+Email input (icon plus placeholder)
+
+Password input (icon plus lock icon)
+
+Remember Me checkbox
+
+Get Started CTA button (gold)
+
+Background: Ambient lighting plus particles
+
+Security:
+
+Rate limiting: 5 attempts per 15 minutes
+
+Password reset via email (JWT token)
+
+CSRF protection (cookie-based token)
+
+XSS protection (Content Security Policy)
+
+DASHBOARD
+
+After login, enter Executive Intelligence Center.
+
+TOP KPI CARDS
+Display: (8 cards in 4 by 2 grid)
+
+Total Employees: Platinum, Integer (e.g., 1,247)
+
+High Risk Employees: Red, Integer plus % (e.g., 89, 7.1%)
+
+Medium Risk Employees: Orange, Integer plus %
+
+Low Risk Employees: Green, Integer plus %
+
+Critical Risk Employees: Dark Red, Integer plus %
+
+Company Health Score: Gold, 0–100 (e.g., 78/100)
+
+Prediction Accuracy: Blue, % (e.g., 94%)
+
+Monthly Burnout Trend: Graphite, up/down arrow plus % (e.g., up 12%)
+
+Design:
+
+Card size: 280x160px
+
+Background: Ivory with platinum border
+
+Icon: Top-left (GSAP fade-in)
+
+Metric: Large font (36px, Deep Graphite)
+
+Trend arrow: Green (down) or Red (up)
+
+FILE UPLOAD CENTER
+Supported Files:
+
+CSV (recommended)
+
+XLSX (recommended)
+
+PDF (experimental – manual correction required)
+
+Features:
+
+Drag and Drop Upload (GSAP hover effect)
+
+Multiple File Upload (queue system)
+
+Upload Progress (animated percentage bar)
+
+File Validation (schema check, error detection)
+
+Error Detection (missing columns, duplicate IDs)
+
+Data Preview (first 10 rows in modal)
+
+Upload History (table with timestamps)
+
+Upload Flow:
+
+Drag file → GSAP scale-in animation
+
+Show validation spinner (3 seconds)
+
+Display preview modal (table plus Confirm button)
+
+Click Process → AI animation (5 seconds)
+
+Show results → Navigate to dashboard
+
+Error Messages:
+
+Invalid file format. Supported: CSV, XLSX, PDF
+
+Missing required column: Employee_ID
+
+Duplicate Employee_ID found: 1045, 1089
+
+PDF extraction incomplete. Please verify data manually.
+
+SUPPORTED HRMS DATA
+Columns Required: (minimum 8 columns)
+
+Employee_ID: String, Required, Example: EMP001
+
+Employee_Name: String, Required, Example: John Doe
+
+Department: String, Required, Example: Engineering
+
+Attendance_Pct: Float, Required, Example: 87.5
+
+Working_Hours_Monthly: Float, Required, Example: 180
+
+Overtime_Hours_Monthly: Float, Required, Example: 25
+
+Leave_Count_Monthly: Integer, Required, Example: 3
+
+Performance_Score: Float, Required, Example: 7.8/10
+
+Optional Columns: (enhance accuracy)
+
+Workload_Metrics (projects assigned)
+
+Historical_Burnout_incidents (0–1)
+
+Work_Life_Balance_Score (1–10)
+
+Stress_Indicator (survey data, 1–5)
+
+Data Sources:
+
+Employee Data (basic info)
+
+Attendance Data (daily logs)
+
+Leave Data (approved requests)
+
+Performance Data (manager reviews)
+
+Department Data (team structure)
+
+PDF PROCESSING ENGINE
+
+Experimental Feature: PDF extraction is unreliable unless HRMS formats are identical. Prioritize CSV/Excel.
+
+When PDF is uploaded:
+
+Extract Tables Automatically (pdfplumber)
+
+Parse Employee Data (regex for IDs, names)
+
+Convert to Structured Format (JSON to DataFrame)
+
+Preview Extracted Data (modal with editable table)
+
+Manual Correction Option (user edits before processing)
+
+Limitations:
+
+Only works with tabular PDFs (not scanned images)
+
+May miss merged cells, footnotes
+
+Requires manual verification (mandatory)
+
+Fallback:
+PDF extraction incomplete. Please upload CSV/Excel for accurate results.
+
+DATA PROCESSING ENGINE
+
+Automatically:
+
+Remove Duplicates (Employee_ID unique constraint)
+
+Handle Missing Values (median for floats, Unknown for strings)
+
+Normalize Data (z-score for ML inputs)
+
+Validate Records (check ranges: Attendance 0–100%, Performance 0–10)
+
+Detect Anomalies (IQR method for outliers)
+
+Generate Features (overtime_ratio = overtime/working_hours)
+
+Prepare ML Dataset (train/test split 80/20)
+
+Data Quality Report:
+
+Total Records: 1,247
+
+Duplicates Removed: 12
+
+Missing Values: 8 (0.6%)
+
+Anomalies Detected: 5 (0.4%)
+
+Data Quality Score: 97/100
+
+EMPLOYEE DATABASE MODULE
+
+Store:
+
+Employee Information (ID, name, department, hire date)
+
+Attendance History (daily logs, monthly aggregates)
+
+Leave Records (type, dates, approved/rejected)
+
+Performance Records (scores, reviews, trends)
+
+Historical Predictions (burnout scores over time)
+
+Database Schema: (MySQL)
+
+CREATE TABLE employees (
+employee_id VARCHAR(20) PRIMARY KEY,
+employee_name VARCHAR(100),
+department_id INT,
+hire_date DATE,
+email VARCHAR(100),
+created_at TIMESTAMP,
+updated_at TIMESTAMP
+);
+
+CREATE TABLE attendance (
+id INT PRIMARY KEY AUTO_INCREMENT,
+employee_id VARCHAR(20),
+date DATE,
+hours_worked FLOAT,
+is_overtime BOOLEAN,
+FOREIGN KEY (employee_id) REFERENCES employees(employee_id)
+);
+
+CREATE TABLE predictions (
+id INT PRIMARY KEY AUTO_INCREMENT,
+employee_id VARCHAR(20),
+upload_id INT,
+burnout_score FLOAT,
+confidence_score FLOAT,
+risk_category VARCHAR(20),
+predicted_at TIMESTAMP,
+FOREIGN KEY (employee_id) REFERENCES employees(employee_id)
+);
+
+EMPLOYEE SEARCH SYSTEM
+
+Search By:
+
+Employee ID
+
+Employee Name
+
+Department
+
+Risk Category (filters)
+
+Display: (modal or separate page)
+
+Employee Profile (photo, ID, department, hire date)
+
+Attendance Trends (line chart: monthly hours)
+
+Leave Trends (bar chart: leave count by month)
+
+Performance Trends (line chart: scores over time)
+
+Burnout Timeline (area chart: risk scores over uploads)
+
+Historical Predictions (table: date, score, category)
+
+Search UI:
+
+Input field with icon (search)
+
+Dropdown filters (department, risk)
+
+Results table (10 rows/page, pagination)
+
+Click row → Open modal with full details
+
+MACHINE LEARNING ENGINE
+
+Models: (ensemble approach)
+
+Random Forest (baseline, interpretable)
+
+XGBoost (primary, high accuracy)
+
+Gradient Boosting (validation)
+
+Final Prediction: Weighted average (XGBoost 60%, Random Forest 40%)
+
+Prediction Inputs: (features)
+
+Attendance_Pct: Monthly attendance %, Range 0–100
+
+Working_Hours: Monthly working hours, Range 0–300
+
+Overtime_Hours: Monthly overtime hours, Range 0–150
+
+Overtime_Ratio: overtime/working_hours, Range 0–1
+
+Leave_Count: Monthly leave days, Range 0–30
+
+Performance_Score: Manager rating, Range 0–10
+
+Workload_Metrics: Projects assigned, Range 0–50
+
+Historical_Trend: Burnout score change (30 days), Range -50 to +50
+
+Prediction Outputs:
+
+Burnout_Score: Risk probability, 0–100 (float)
+
+Confidence_Score: Model confidence, 0–100 (float)
+
+Risk_Category: Classification, Low/Medium/High/Critical
+
+Model Training:
+
+Dataset: 50,000+ employee records (synthetic plus public datasets)
+
+Labels: Proxy burnout indicators (overtime >40hrs, attendance <80%, performance <6)
+
+Validation: Cross-validation (5 folds), AUC-ROC >=0.90
+
+Metrics: Accuracy (94%), Precision (92%), Recall (90%)
+
+Disclaimer:
+Model trained on proxy indicators. Not a clinical diagnosis. Validate with HR professionals.
+
+RISK CATEGORIES
+
+Low Risk: 0–25, Emerald Green, Action: Maintain current conditions
+
+Medium Risk: 26–50, Champagne Orange, Action: Monitor plus improve work-life balance
+
+High Risk: 51–75, Red, Action: Reduce workload plus assign backup
+
+Critical Risk: 76–100, Dark Red, Action: Immediate intervention (leave plus wellness)
+
+Thresholds: Adjustable in Settings (default as above)
+
+AI INSIGHT GENERATOR
+
+Generate insights like: (template-based plus ML)
+
+Burnout risk increased 12% due to excessive overtime (35hrs/month) and declining attendance (82%). [High Risk]
+
+Department Engineering performance is decreasing 8% due to rising employee stress indicators (avg. score: 6.2/10).
+
+Risk probability (68%) is significantly above company average (32%). Critical intervention recommended.
+
+Employee John Doe has 15 overtime hours this week. Recommend scheduling leave within 14 days.
+
+Company health score improved 5 points this month. Attrition rate decreased 12%.
+
+Insight Format:
+
+Icon (alert, info, success)
+
+Bold metric (e.g., 12%, 35hrs)
+
+Risk tag (Low/Medium/High/Critical)
+
+Action recommendation (1 sentence)
+
+Generation Logic:
+
+Compare current vs. historical (30-day trend)
+
+Flag anomalies (>20% change)
+
+Match risk category to templates
+
+Add confidence score (e.g., 94% confidence)
+
+EXECUTIVE DASHBOARD
+
+Display: (5 sections)
+
+Workforce Health Overview
+
+Company Health Score: 78/100 (large circular gauge)
+
+Total Employees: 1,247
+
+Avg. Burnout Score: 32/100
+
+Trend: down 12% (green arrow, vs. last month)
+
+Company Burnout Distribution
+
+Pie Chart (Chart.js): Low (45%), Medium (30%), High (20%), Critical (5%)
+
+Hover: Exact counts plus %
+
+Department Health Rankings
+
+Bar Chart (horizontal): Top 10 departments by health score
+
+Colors: Green (healthy) to Red (risky)
+
+Click bar → Filter dashboard to department
+
+Monthly Trend Analysis
+
+Line Chart: Burnout score (30-day rolling average)
+
+X-axis: Months (Jan–Jun 2026)
+
+Y-axis: Score (0–100)
+
+Annotation: Peak: March (45 avg) due to project deadline
+
+Burnout Forecast
+
+Area Chart: Predicted scores (30/60/90 days)
+
+Lines: Low scenario (dashed), Medium (solid), High (dashed)
+
+Confidence interval: Shaded area (±10%)
+
+Dashboard Layout:
+
+Grid: 12-column responsive
+
+Section 1: Full width (12 cols)
+
+Sections 2–5: 6 cols each (2 rows)
+
+Mobile: Stack vertically (1 col)
+
+ANALYTICS CENTER
+
+Interactive Charts: (6 types)
+
+Line Charts (trends over time)
+
+Bar Charts (comparisons)
+
+Pie Charts (distributions)
+
+Area Charts (forecasts)
+
+Heatmaps (department risk clusters)
+
+Trend Analysis (6-month moving average)
+
+Features:
+
+Zoom (click plus drag)
+
+Hover Insights (tooltip with exact values)
+
+Filters (date range, department, risk category)
+
+Export (PDF, Excel, PNG)
+
+Chart.js Configuration:
+options: {
+responsive: true,
+maintainAspectRatio: false,
+plugins: {
+tooltip: {
+callbacks: {
+label: (context) => Value: ${context.parsed.y}
+}
+}
+},
+scales: {
+y: { beginAtZero: true, max: 100 }
+} }
+
+DEPARTMENT ANALYTICS
+
+Display: (4 metrics per department)
+
+Department Health Score: 0–100, Circular gauge
+
+Burnout Distribution: % by category, Pie chart
+
+Productivity Comparison: % vs. company avg, Bar chart
+
+Attendance Analysis: Avg. % plus trend, Line chart
+
+Performance Trends: Avg. score (3 months), Line chart
+
+Navigation:
+
+Dropdown: Select department
+
+Table: All departments (sortable by health score)
+
+Click row → Deep dive page (full analytics)
+
+Example:
+Engineering Department
+Health Score: 65/100 (down 8% vs. last month)
+High Risk: 24 employees (18%)
+Avg. Overtime: 28hrs/month (up 12%)
+Recommendation: Reduce workload, assign backup resources
+
+RISK HEATMAP CENTER
+
+Visualize: (2D grid)
+
+X-axis: Departments (10 columns)
+
+Y-axis: Teams within departments (5 rows each)
+
+Cell Color: Risk score (Green to Red gradient)
+
+Hover: Team name, avg. score, employee count
+
+Heatmap Features:
+
+Click cell → Filter dashboard to team
+
+Legend: Color scale (0–100)
+
+Export: PNG (for reports)
+
+Example:
+Engineering | Sales | Marketing
+[Team A: 72]🔴 | [Team B: 45]🟡 | [Team C: 28]🟢
+[Team D: 68]🔴 | [Team E: 52]🟡 | [Team F: 35]🟢
+
+AI RECOMMENDATION ENGINE
+
+Rules-based plus ML confidence:
+
+For High Risk (51–75):
+
+Reduce Workload (down 20% projects)
+
+Assign Backup Resources (1:4 ratio)
+
+Schedule Leave (7–14 days within 30 days)
+
+Wellness Consultation (mandatory)
+
+For Medium Risk (26–50):
+
+Monitor Overtime (warn if >20hrs/month)
+
+Improve Work-Life Balance (flexible hours)
+
+Track Performance (weekly reviews)
+
+Team Check-ins (bi-weekly)
+
+For Low Risk (0–25):
+
+Maintain Current Conditions
+
+Quarterly Reviews (prevent escalation)
+
+Recognition Program (reinforce positive)
+
+Recommendation Format:
+
+Priority: 🔴 High | 🟡 Medium | 🟢 Low
+
+Action: Bold text (e.g., Schedule leave within 14 days)
+
+Confidence: 94% confidence based on 30-day trend
+
+Deadline: Due: June 30, 2026
+
+FORECASTING MODULE
+
+Predict: (3 time horizons)
+
+30 Days: Burnout Risk Score, Method: Linear trend plus ARIMA
+
+60 Days: Burnout Risk Score, Method: Exponential smoothing
+
+90 Days: Burnout Risk Score, Method: ML ensemble (XGBoost)
+
+Inputs:
+
+Historical Trends (6 months)
+
+Attendance Patterns (monthly avg)
+
+Performance Changes (trend direction)
+
+Overtime Trajectory (increasing/stable/decreasing)
+
+Output: (area chart)
+Current: 32/100
+30 Days: 35/100 (up 9%, confidence: 88%)
+60 Days: 39/100 (up 22%, confidence: 76%)
+90 Days: 44/100 (up 38%, confidence: 64%)
+
+Disclaimer:
+Forecasts are projections based on current trends. Actual risk may vary due to external factors (project deadlines, market changes).
+
+REPORTING CENTER
+
+Generate: (5 report types)
+
+Employee Reports: Individual, On-demand
+
+Department Reports: Single department, On-demand
+
+Burnout Reports: Company-wide, Monthly
+
+Executive Reports: KPIs plus trends, Monthly
+
+Monthly Reports: Full analytics, Monthly (auto)
+
+Export:
+
+PDF (with charts embedded)
+
+Excel (raw data plus summary)
+
+PNG (chart-only)
+
+Report Template:
+
+Cover Page (logo, title, date)
+
+Executive Summary (3 key insights)
+
+KPI Dashboard (8 cards)
+
+Detailed Analytics (charts plus tables)
+
+Recommendations (AI-generated)
+
+Appendices (data quality, model info)
+
+Auto-Generation:
+
+Trigger: First day of month (cron job)
+
+Recipients: HR Admin email
+
+Format: PDF plus Excel
+
+NOTIFICATION CENTER
+
+Notifications: (5 types)
+
+Upload Completed: File processed successfully, Priority: Low
+
+New Prediction Generated: ML inference complete, Priority: Low
+
+High Risk Employee Detected: Score >50, Priority: Medium
+
+Monthly Report Generated: Auto-generation, Priority: Low
+
+Data Quality Issues: Anomalies >5%, Priority: High
+
+UI:
+
+Badge: Red dot (unread count)
+
+Panel: Dropdown (latest 10 notifications)
+
+Click: Expand details plus Dismiss button
+
+Persist: localStorage (7 days)
+
+Example:
+🔴 Critical Risk Employee Detected
+Employee: John Doe (EMP001)
+Score: 78/100 (up 12% vs. last week)
+Action: Schedule leave plus wellness consultation
+[View Profile] [Dismiss]
+
+AUDIT LOG SYSTEM
+
+Track: (5 activities)
+
+User Logins: Timestamp, IP, email, Retention: 1 year
+
+File Uploads: Filename, size, user, timestamp, Retention: 1 year
+
+Prediction History: Employee ID, score, category, timestamp, Retention: 2 years
+
+Report Downloads: Report type, user, timestamp, Retention: 1 year
+
+System Activity: Action, user, timestamp, details, Retention: 1 year
+
+Audit Log Table: (MySQL)
+
+CREATE TABLE audit_logs (
+id INT PRIMARY KEY AUTO_INCREMENT,
+user_id INT,
+action VARCHAR(50),
+details TEXT,
+ip_address VARCHAR(45),
+timestamp TIMESTAMP,
+FOREIGN KEY (user_id) REFERENCES users(id)
+);
+
+View: (admin-only page)
+
+Table: Timestamp, User, Action, Details
+
+Filters: Date range, action type, user
+
+Export: CSV
+
+SETTINGS CENTER
+
+Features: (6 sections)
+
+Change Password
+
+Current password input
+
+New password input (min. 8 chars, 1 number, 1 special)
+
+Confirm password input
+
+Update button (AJAX plus success toast)
+
+Profile Settings
+
+Name, email, department
+
+Avatar upload (max 2MB)
+
+Save button
+
+Upload Configuration
+
+Max file size (default: 50MB)
+
+Allowed formats (CSV, XLSX, PDF toggle)
+
+Auto-process on upload (on/off)
+
+System Preferences
+
+Timezone (default: IST)
+
+Date format (DD/MM/YYYY)
+
+Language (English only, expandable)
+
+Model Settings
+
+Risk thresholds (edit Low/Medium/High/Critical ranges)
+
+Model weight (XGBoost % vs. Random Forest %)
+
+Recalculate predictions (button)
+
+Notification Preferences
+
+Email alerts (on/off)
+
+Notification types (checkboxes)
+
+Frequency (instant/daily/weekly)
+
+DATABASE TABLES
+
+Complete Schema: (12 tables)
+
+-- 1. Users
+CREATE TABLE users (
+id INT PRIMARY KEY AUTO_INCREMENT,
+email VARCHAR(100) UNIQUE,
+password_hash VARCHAR(255),
+name VARCHAR(100),
+role VARCHAR(20),
+created_at TIMESTAMP,
+last_login TIMESTAMP
+);
+
+-- 2. Employees
+CREATE TABLE employees (
+employee_id VARCHAR(20) PRIMARY KEY,
+employee_name VARCHAR(100),
+department_id INT,
+hire_date DATE,
+email VARCHAR(100),
+created_at TIMESTAMP,
+updated_at TIMESTAMP
+);
+
+-- 3. Departments
+CREATE TABLE departments (
+id INT PRIMARY KEY AUTO_INCREMENT,
+name VARCHAR(100),
+health_score FLOAT,
+created_at TIMESTAMP
+);
+
+-- 4. Attendance
+CREATE TABLE attendance (
+id INT PRIMARY KEY AUTO_INCREMENT,
+employee_id VARCHAR(20),
+date DATE,
+hours_worked FLOAT,
+is_overtime BOOLEAN,
+FOREIGN KEY (employee_id) REFERENCES employees(employee_id)
+);
+
+-- 5. Leaves
+CREATE TABLE leaves (
+id INT PRIMARY KEY AUTO_INCREMENT,
+employee_id VARCHAR(20),
+leave_type VARCHAR(20),
+start_date DATE,
+end_date DATE,
+status VARCHAR(20),
+FOREIGN KEY (employee_id) REFERENCES employees(employee_id)
+);
+
+-- 6. Performance
+CREATE TABLE performance (
+id INT PRIMARY KEY AUTO_INCREMENT,
+employee_id VARCHAR(20),
+score FLOAT,
+review_date DATE,
+reviewer VARCHAR(100),
+FOREIGN KEY (employee_id) REFERENCES employees(employee_id)
+);
+
+-- 7. Uploads
+CREATE TABLE uploads (
+id INT PRIMARY KEY AUTO_INCREMENT,
+user_id INT,
+filename VARCHAR(255),
+file_type VARCHAR(10),
+file_size INT,
+uploaded_at TIMESTAMP,
+status VARCHAR(20),
+FOREIGN KEY (user_id) REFERENCES users(id)
+);
+
+-- 8. Predictions
+CREATE TABLE predictions (
+id INT PRIMARY KEY AUTO_INCREMENT,
+employee_id VARCHAR(20),
+upload_id INT,
+burnout_score FLOAT,
+confidence_score FLOAT,
+risk_category VARCHAR(20),
+predicted_at TIMESTAMP,
+FOREIGN KEY (employee_id) REFERENCES employees(employee_id)
+);
+
+-- 9. Recommendations
+CREATE TABLE recommendations (
+id INT PRIMARY KEY AUTO_INCREMENT,
+employee_id VARCHAR(20),
+recommendation_text TEXT,
+priority VARCHAR(20),
+due_date DATE,
+status VARCHAR(20),
+generated_at TIMESTAMP,
+FOREIGN KEY (employee_id) REFERENCES employees(employee_id)
+);
+
+-- 10. Reports
+CREATE TABLE reports (
+id INT PRIMARY KEY AUTO_INCREMENT,
+report_type VARCHAR(50),
+file_path VARCHAR(255),
+generated_by INT,
+generated_at TIMESTAMP,
+FOREIGN KEY (generated_by) REFERENCES users(id)
+);
+
+-- 11. Notifications
+CREATE TABLE notifications (
+id INT PRIMARY KEY AUTO_INCREMENT,
+user_id INT,
+notification_type VARCHAR(50),
+message TEXT,
+priority VARCHAR(20),
+is_read BOOLEAN,
+created_at TIMESTAMP,
+FOREIGN KEY (user_id) REFERENCES users(id)
+);
+
+-- 12. Audit Logs
+CREATE TABLE audit_logs (
+id INT PRIMARY KEY AUTO_INCREMENT,
+user_id INT,
+action VARCHAR(50),
+details TEXT,
+ip_address VARCHAR(45),
+timestamp TIMESTAMP,
+FOREIGN KEY (user_id) REFERENCES users(id)
+);
+
+SECURITY REQUIREMENTS
+
+Implementation Checklist:
+
+Password Hashing: bcrypt (12 rounds)
+
+Secure Sessions: JWT plus expiring tokens (24hr)
+
+Input Validation: Server-side (Python) plus client-side (JS)
+
+SQL Injection Protection: Parameterized queries (MySQL connector)
+
+XSS Protection: Content Security Policy (CSP)
+
+CSRF Protection: Cookie-based token plus double-submit
+
+Secure File Uploads: File type validation plus size limit plus sandbox
+
+Role Authorization: JWT role check (HR/Admin only)
+
+Data Encryption: TLS 1.3 for API, AES-256 for DB
+
+Rate Limiting: 5 login attempts per 15 minutes
+
+CSP Header:
+Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn; style-src 'self' 'unsafe-inline' https://cdn
+
+PERFORMANCE REQUIREMENTS
+
+Targets:
+
+Page Load: under 3 seconds (First Contentful Paint)
+
+API Response: under 200ms (Average latency)
+
+Prediction Generation: under 500ms (From upload confirm to results)
+
+Database Queries: under 100ms (Dashboard KPIs)
+
+Mobile Compatibility: 95%+ feature parity (Chrome Mobile, Safari iOS)
+
+Concurrent Users: 100+ (Load testing with Redis caching)
+
+Optimization Strategies:
+
+Frontend: Code splitting, lazy loading (Three.js, GSAP)
+
+Backend: Connection pooling (MySQL), Redis caching (predictions)
+
+Database: Indexed columns (employee_id, timestamp), query optimization
+
+Assets: gzip compression, CDN for libraries (GSAP, Chart.js)
+
+FINAL GOAL
+
+Create a visually stunning, cinematic, 3D enterprise AI platform that feels like a luxury digital product from Apple, Rolex, and Jacob & Co., while providing:
+
+✅ Advanced workforce intelligence
+✅ Employee burnout prediction (risk indicators, NOT diagnoses)
+✅ HRMS data processing (CSV/Excel primary, PDF experimental)
+✅ Machine learning analytics (XGBoost plus Random Forest ensemble)
+✅ Executive reporting (PDF/Excel export)
+✅ Enterprise-grade decision support (AI recommendations)
+✅ Compliance and ethics (GDPR, labor laws, validation required)
+
+The final product must feel like a multi-million-dollar commercial SaaS platform rather than a traditional HR dashboard or student project.
+
+DISCLAIMER SECTION (Mandatory)
+
+Add to all prediction outputs, reports, and landing page:
+
+⚠️ Important Disclaimer:
+BurnoutIQ predictions are risk indicators based on proxy workforce metrics (attendance, overtime, performance). They are NOT clinical burnout diagnoses.
+
+Validate all predictions with HR professionals before actioning
+
+Do not use for employment decisions (hiring, firing, promotions)
+
+Comply with local labor laws (India: IT Act 2000, DPDP Act)
+
+Obtain employee consent for monitoring (recommended)
+
+Model accuracy: 94% on validated datasets, but real-world variance expected
+
+For questions: Contact HR analytics team or consult occupational health professionals.
+
+UPDATED PROJECT NOTES
+
+Phase 1 (Core – 4 weeks):
+
+Landing page (3D globe, animations)
+
+Authentication (JWT, login page)
+
+File upload (CSV/Excel only)
+
+Data processing engine
+
+ML model (XGBoost baseline)
+
+Dashboard (KPI cards, charts)
+
+Phase 2 (Enhanced – 3 weeks):
+
+PDF extraction (experimental)
+
+Employee search plus profiles
+
+Department analytics
+
+Risk heatmap
+
+AI insights plus recommendations
+
+Forecasting module
+
+Phase 3 (Production – 2 weeks):
+
+Reporting center (PDF/Excel)
+
+Notifications plus audit logs
+
+Settings center
+
+Security hardening
+
+Performance optimization
+
+Ethics compliance review
+
+Phase 4 (Launch – 1 week):
+
+User testing (HR professionals)
+
+Model validation (accuracy >=90%)
+
+Documentation (API, user guide)
+
+Deployment (AWS/Docker)
+
+Marketing (landing page SEO)
