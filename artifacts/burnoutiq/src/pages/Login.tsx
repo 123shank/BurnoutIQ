@@ -124,9 +124,9 @@ export default function Login() {
   };
 
   return (
-    <div className="relative w-screen h-screen overflow-hidden flex items-center justify-center" style={{ background: "#010103" }}>
-      <div ref={mountRef} className="absolute inset-0 z-0" />
-      <div className="absolute inset-0 z-10 pointer-events-none" style={{ background: "radial-gradient(ellipse 80% 80% at 50% 50%, transparent 35%, rgba(1,1,3,0.7) 100%)" }} />
+    <div className="relative w-screen min-h-screen overflow-y-auto flex items-center justify-center py-8" style={{ background: "#010103" }}>
+      <div ref={mountRef} className="fixed inset-0 z-0" />
+      <div className="fixed inset-0 z-10 pointer-events-none" style={{ background: "radial-gradient(ellipse 80% 80% at 50% 50%, transparent 35%, rgba(1,1,3,0.7) 100%)" }} />
 
       {/* Back */}
       <button onClick={() => setLocation("/")} className="absolute top-6 left-8 z-30 flex items-center gap-2 text-sm font-medium transition-colors"
@@ -147,7 +147,7 @@ export default function Login() {
 
       {/* Card */}
       <div ref={cardRef} className="relative z-20 w-full" style={{ maxWidth: 440, padding: "0 20px" }}>
-        <div className="rounded-3xl overflow-hidden" style={{ background: "rgba(15,12,8,0.72)", backdropFilter: "blur(28px)", border: "1px solid rgba(212,175,55,0.15)", boxShadow: "0 40px 80px rgba(0,0,0,0.6), inset 0 1px 0 rgba(212,175,55,0.1)", padding: "44px 40px 40px" }}>
+        <div className="rounded-3xl overflow-hidden" style={{ background: "rgba(15,12,8,0.72)", backdropFilter: "blur(28px)", border: "1px solid rgba(212,175,55,0.15)", boxShadow: "0 40px 80px rgba(0,0,0,0.6), inset 0 1px 0 rgba(212,175,55,0.1)", padding: "32px 32px 28px" }}>
 
           <div className="mb-8">
             <h1 className="font-black mb-2 leading-tight" style={{ color: "#FDFBF7", fontSize: "1.9rem", letterSpacing: "-0.03em" }}>Executive Access</h1>
