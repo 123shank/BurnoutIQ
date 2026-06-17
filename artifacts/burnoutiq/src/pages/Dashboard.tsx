@@ -251,7 +251,27 @@ export default function Dashboard() {
         </div>
       </nav>
 
-      <div className="px-6 md:px-10 py-8 max-w-[1400px] mx-auto">
+      {/* Mobile bottom tab bar */}
+      <div className="md:hidden fixed bottom-0 left-0 right-0 z-50 flex"
+        style={{ background: "rgba(6,6,9,0.95)", backdropFilter: "blur(20px)", borderTop: "1px solid rgba(255,255,255,0.07)" }}>
+        {tabs.map((t) => {
+          const icons: Record<string, React.ReactNode> = {
+            overview: <svg width="18" height="18" fill="none" viewBox="0 0 18 18"><rect x="1" y="1" width="7" height="7" rx="1.5" stroke="currentColor" strokeWidth="1.4"/><rect x="10" y="1" width="7" height="7" rx="1.5" stroke="currentColor" strokeWidth="1.4"/><rect x="1" y="10" width="7" height="7" rx="1.5" stroke="currentColor" strokeWidth="1.4"/><rect x="10" y="10" width="7" height="7" rx="1.5" stroke="currentColor" strokeWidth="1.4"/></svg>,
+            upload: <svg width="18" height="18" fill="none" viewBox="0 0 18 18"><path d="M9 12V4M6 7l3-3 3 3M3 13.5A2.5 2.5 0 0 0 5.5 16h7a2.5 2.5 0 0 0 2.5-2.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"/></svg>,
+            settings: <svg width="18" height="18" fill="none" viewBox="0 0 18 18"><circle cx="9" cy="9" r="2.5" stroke="currentColor" strokeWidth="1.4"/><path d="M9 1v2M9 15v2M1 9h2M15 9h2M3.22 3.22l1.42 1.42M13.36 13.36l1.42 1.42M14.78 3.22l-1.42 1.42M4.64 13.36l-1.42 1.42" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round"/></svg>,
+          };
+          return (
+            <button key={t.key} onClick={() => setActiveTab(t.key)}
+              className="flex-1 flex flex-col items-center justify-center py-3 gap-1 transition-colors"
+              style={{ color: activeTab === t.key ? "#D4AF37" : "rgba(253,251,247,0.3)" }}>
+              {icons[t.key]}
+              <span className="text-[9px] font-semibold uppercase tracking-wider">{t.label.split(" ")[0]}</span>
+            </button>
+          );
+        })}
+      </div>
+
+      <div className="px-6 md:px-10 py-8 pb-24 md:pb-8 max-w-[1400px] mx-auto">
 
         {/* ══ OVERVIEW TAB ═══════════════════════════════════════════════ */}
         {activeTab === "overview" && (

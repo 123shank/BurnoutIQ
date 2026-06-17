@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import { useLocation } from "wouter";
 import * as THREE from "three";
 import gsap from "gsap";
+import { login } from "@/utils/auth";
 
 // ── Pulse waveform generator ──────────────────────────────────────────────
 function PulseCanvas({ width = 400, height = 56 }: { width?: number; height?: number }) {
@@ -393,7 +394,7 @@ export default function Landing() {
             </button>
             <button
               data-testid="button-view-demo"
-              onClick={() => setLocation("/login")}
+              onClick={() => { login("demo@burnoutiq.com", false); setLocation("/dashboard"); }}
               className="font-semibold text-sm transition-all duration-300 hover:scale-105"
               style={{
                 background: "rgba(253,251,247,0.04)", color: "rgba(253,251,247,0.55)",
