@@ -7,6 +7,7 @@ import NotificationCenter from "@/components/dashboard/NotificationCenter";
 import EmployeeModal from "@/components/dashboard/EmployeeModal";
 import HeatmapCard from "@/components/dashboard/HeatmapCard";
 import SettingsPanel from "@/components/dashboard/SettingsPanel";
+import WhatIfSimulator from "@/components/dashboard/WhatIfSimulator";
 import {
   Chart as ChartJS, CategoryScale, LinearScale, PointElement, LineElement,
   BarElement, ArcElement, Tooltip, Legend, Filler,
@@ -18,7 +19,7 @@ ChartJS.register(CategoryScale, LinearScale, PointElement, LineElement, BarEleme
 
 // ── Types ──────────────────────────────────────────────────────────────────
 interface Employee { name: string; dept: string; score: number; risk: string; trend: string; }
-type Tab = "overview" | "upload" | "settings";
+type Tab = "overview" | "upload" | "simulator" | "settings";
 
 // ── KPI data ───────────────────────────────────────────────────────────────
 const kpis = [
@@ -186,6 +187,7 @@ export default function Dashboard() {
   const tabs: { key: Tab; label: string }[] = [
     { key: "overview", label: "Intelligence Center" },
     { key: "upload", label: "File Upload" },
+    { key: "simulator", label: "What-If Simulator" },
     { key: "settings", label: "Settings" },
   ];
 
@@ -258,6 +260,7 @@ export default function Dashboard() {
           const icons: Record<string, React.ReactNode> = {
             overview: <svg width="18" height="18" fill="none" viewBox="0 0 18 18"><rect x="1" y="1" width="7" height="7" rx="1.5" stroke="currentColor" strokeWidth="1.4"/><rect x="10" y="1" width="7" height="7" rx="1.5" stroke="currentColor" strokeWidth="1.4"/><rect x="1" y="10" width="7" height="7" rx="1.5" stroke="currentColor" strokeWidth="1.4"/><rect x="10" y="10" width="7" height="7" rx="1.5" stroke="currentColor" strokeWidth="1.4"/></svg>,
             upload: <svg width="18" height="18" fill="none" viewBox="0 0 18 18"><path d="M9 12V4M6 7l3-3 3 3M3 13.5A2.5 2.5 0 0 0 5.5 16h7a2.5 2.5 0 0 0 2.5-2.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"/></svg>,
+            simulator: <svg width="18" height="18" fill="none" viewBox="0 0 18 18"><path d="M2 14l4-5 3 3 3-6 4 8" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"/></svg>,
             settings: <svg width="18" height="18" fill="none" viewBox="0 0 18 18"><circle cx="9" cy="9" r="2.5" stroke="currentColor" strokeWidth="1.4"/><path d="M9 1v2M9 15v2M1 9h2M15 9h2M3.22 3.22l1.42 1.42M13.36 13.36l1.42 1.42M14.78 3.22l-1.42 1.42M4.64 13.36l-1.42 1.42" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round"/></svg>,
           };
           return (
@@ -521,6 +524,9 @@ export default function Dashboard() {
             </div>
           </>
         )}
+
+        {/* ══ SIMULATOR TAB ══════════════════════════════════════════════ */}
+        {activeTab === "simulator" && <WhatIfSimulator />}
 
         {/* ══ SETTINGS TAB ═══════════════════════════════════════════════ */}
         {activeTab === "settings" && <SettingsPanel />}
